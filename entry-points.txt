@@ -1,0 +1,2 @@
+[nagare.commands.db]
+graph = nagare.admin.commands_db_graph:Graph
