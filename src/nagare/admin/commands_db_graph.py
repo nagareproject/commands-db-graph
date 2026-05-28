@@ -76,10 +76,10 @@ class Graph(command.Command):
         if output == 'dot':
             print(graph)
         else:
-            format = 'svg_inline' if output.endswith('.svg') else 'png'
+            format = 'svg' if output.endswith('.svg') else 'png'
             content = graph.create(format=format)
 
-            if format == 'svg_inline':
+            if format == 'svg':
                 replace = f'<svg id="nagare-database-{db}" class="nagare-database"'.encode('utf-8')
                 content = re.sub(rb'<svg\s+width="[^"]+"\s+height="[^"]+"', replace, content, count=1)
 
